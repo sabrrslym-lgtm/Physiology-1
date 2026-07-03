@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧬 خريطة عضيات الخلية التفاعلية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f4f7f6;
+            --text-main: #2c3e50;
+            --rough-er: #3498db;
+            --smooth-er: #2ecc71;
+            --golgi: #f1c40f;
+            --lysosome: #e74c3c;
+            --peroxisome: #9b59b6;
+            --mitochondria: #e67e22;
+            --secretory: #8e44ad;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Master Map Visual Matrix */
+        .master-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .map-node {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border-top: 5px solid #ccc;
+        }
+
+        .map-node:hover {
+            transform: translateY(-5px);
+        }
+
+        .node-rer { border-top-color: var(--rough-er); }
+        .node-ser { border-top-color: var(--smooth-er); }
+        .node-golgi { border-top-color: var(--golgi); }
+        .node-mito { border-top-color: var(--mitochondria); }
+
+        /* Sections Grid */
+        .organelles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 6px;
+        }
+
+        .card.rer::before { background-color: var(--rough-er); }
+        .card.ser::before { background-color: var(--smooth-er); }
+        .card.golgi::before { background-color: var(--golgi); }
+        .card.lyso::before { background-color: var(--lysosome); }
+        .card.peroxi::before { background-color: var(--peroxisome); }
+        .card.mito::before { background-color: var(--mitochondria); }
+        .card.secretory::before { background-color: var(--secretory); }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .badge-title {
+            padding: 2px 8px;
+            border-radius: 5px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .rer .badge-title { background: var(--rough-er); }
+        .ser .badge-title { background: var(--smooth-er); }
+        .golgi .badge-title { background: var(--golgi); }
+        .lyso .badge-title { background: var(--lysosome); }
+        .peroxi .badge-title { background: var(--peroxisome); }
+        .mito .badge-title { background: var(--mitochondria); }
+        .secretory .badge-title { background: var(--secretory); }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .feature-list li {
+            padding: 6px 0;
+            padding-right: 20px;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .feature-list li::before {
+            content: '•';
+            position: absolute;
+            right: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .rer li::before { color: var(--rough-er); }
+        .ser li::before { color: var(--smooth-er); }
+        .golgi li::before { color: var(--golgi); }
+        .lyso li::before { color: var(--lysosome); }
+        .peroxi li::before { color: var(--peroxisome); }
+        .mito li::before { color: var(--mitochondria); }
+        .secretory li::before { color: var(--secretory); }
+
+        .mnemonic-box {
+            background: #f8f9fa;
+            border-right: 4px solid #ccc;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        .rer .mnemonic-box { border-right-color: var(--rough-er); color: #2980b9; }
+        .ser .mnemonic-box { border-right-color: var(--smooth-er); color: #27ae60; }
+        .lyso .mnemonic-box { border-right-color: var(--lysosome); color: #c0392b; }
+        .peroxi .mnemonic-box { border-right-color: var(--peroxisome); color: #8e44ad; }
+        .mito .mnemonic-box { border-right-color: var(--mitochondria); color: #d35400; }
+
+        .equation {
+            background: #23272a;
+            color: #00ffcc;
+            padding: 10px;
+            font-family: monospace;
+            text-align: center;
+            border-radius: 6px;
+            margin: 10px 0;
+            direction: ltr;
+        }
+
+        /* Section Heading */
+        .section-heading {
+            font-size: 1.8rem;
+            margin: 40px 0 20px 0;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Comparison Table */
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+            font-weight: 700;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Exam Q&A Center */
+        .quiz-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid #e74c3c;
+            position: relative;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            color: #34495e;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .quiz-answer {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #eee;
+            display: none;
+            text-align: center;
+        }
+
+        .quiz-card.revealed {
+            border-left-color: #27ae60;
+            background-color: #fafdfa;
+        }
+
+        .quiz-card.revealed .quiz-answer {
+            display: block;
+        }
+
+        .click-hint {
+            font-size: 0.8rem;
+            color: #aaa;
+            text-align: left;
+            direction: ltr;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🧬 مستودع عضيات الخلية الذكي</h1>
+        <p>الخريطة البصرية الذهنية التفاعلية الشاملة للتحضير للامتحانات</p>
+    </header>
+
+    <!-- Master Grid Visual Matrix -->
+    <div class="master-map">
+        <div class="map-node node-rer">Rough ER<br><span style="font-size:0.85rem; font-weight:normal; color:#666;">Protein Synthesis</span></div>
+        <div class="map-node node-ser">Smooth ER<br><span style="font-size:0.85rem; font-weight:normal; color:#666;">Lipids & Detox</span></div>
+        <div class="map-node node-golgi">Golgi Apparatus<br><span style="font-size:0.85rem; font-weight:normal; color:#666;">Modify & Pack</span></div>
+        <div class="map-node node-mito">Mitochondria<br><span style="font-size:0.85rem; font-weight:normal; color:#666;">ATP Powerhouse</span></div>
+    </div>
+
+    <h2 class="section-heading">🧭 استكشاف لوحة العضيات التفصيلية</h2>
+    
+    <div class="organelles-grid">
+        <!-- Rough ER -->
+        <div class="card rer">
+            <div class="card-title">🟦 <span class="badge-title">Rough ER</span> الشبكة الخشنة</div>
+            <ul class="feature-list">
+                <li>تحتوي على ريبوسومات (Ribosomes ✓)</li>
+                <li>تتكون بنيتها الحيوية من كتل RNA + Proteins</li>
+                <li>تصنيع وترجمة البروتينات (Protein synthesis)</li>
+                <li>مسؤولة عن إنتاج الإنزيمات (Enzymes)، الأنسولين (Insulin)، والأجسام المضادة (Antibodies)</li>
+            </ul>
+            <div class="mnemonic-box">
+                🎯 مفتاح الحفظ: Rough = Ribosomes = Protein
+            </div>
+        </div>
+
+        <!-- Smooth ER -->
+        <div class="card ser">
+            <div class="card-title">🟩 <span class="badge-title">Smooth ER</span> الشبكة الناعمة</div>
+            <ul class="feature-list">
+                <li>خالية تماماً من الريبوسومات (No Ribosomes)</li>
+                <li>تصنيع وتعديل الدهون (Lipids) والكوليسترول (Cholesterol)</li>
+                <li>بناء الهرمونات الستيرويدية والدهون الفوسفاتية (Steroids & Phospholipids)</li>
+                <li>إنتاج البروتينات الدهنية (Lipoproteins) والإفرازات الدهنية الجلدية (Sebum)</li>
+                <li>تخزين الكالسيوم (Calcium storage) وإزالة سموم الخلايا (Detoxification)</li>
+            </ul>
+            <div class="mnemonic-box">
+                🎯 مفتاح الحفظ: Smooth = Lipids + Calcium + Detox
+            </div>
+        </div>
+
+        <!-- Golgi Apparatus -->
+        <div class="card golgi">
+            <div class="card-title">🟨 <span class="badge-title">Golgi Apparatus</span> جهاز جولجي</div>
+            <ul class="feature-list">
+                <li>تعديل البروتينات المصنعة (Modify proteins)</li>
+                <li>تغليف وتعبئة المركبات الخلوية (Package proteins)</li>
+                <li>فرز وتوجيه الشحنات الحيوية (Sort proteins)</li>
+                <li>بناء وإنتاج الليزوزومات (Forms Lysosomes) والحويصلات الإفرازية</li>
+            </ul>
+            <div class="mnemonic-box">
+                🎯 مفتاح التركيز: محطة الفرز والتعبئة الخلوية الشاملة
+            </div>
+        </div>
+
+        <!-- Lysosome -->
+        <div class="card">
+            <div class="card-title">🟥 <span class="badge-title">Lysosome</span> الليزوزومات</div>
+            <div style="font-size: 0.85rem; color:#7f8c8d; margin-bottom: 10px;">المسار: Rough ER ➔ Golgi ➔ Lysosome</div>
+            <ul class="feature-list">
+                <li>تتميز بوسط حمضي عالي الكفاءة (Acidic pH)</li>
+                <li>غنية بالأنزيمات الهاضمة مائياً (Hydrolytic enzymes)</li>
+                <li>تحتوي على: Proteases, Lipases, Amylases, Nucleases</li>
+                <li>هضم وتفكيك البكتيريا، الأغذية، والعضيات التالفة والميتة</li>
+            </ul>
+            <div class="mnemonic-box">
+                🎯 مفتاح الحفظ: Garbage System (نظام التخلص من النفايات)
+            </div>
+        </div>
+
+        <!-- Peroxisome -->
+        <div class="card peroxi">
+            <div class="card-title">🟪 <span class="badge-title">Peroxisome</span> البروكسيسوم</div>
+            <ul class="feature-list">
+                <li>تحتوي على إنزيمات الأكسدة (Oxidases) وإنزيم الكاتالاز (Catalase)</li>
+                <li>مسؤولة عن عملية أكسدة الأحماض الدهنية (β-Oxidation)</li>
+                <li>تنقية وخفض سمية الكحول والمخدرات والتكسير السمي (Detoxification)</li>
+            </ul>
+            <div class="equation">H₂O₂ ➔ (Catalase) ➔ H₂O + O₂</div>
+            <div class="mnemonic-box">
+                🎯 مفتاح الحفظ: Fat + Poison + Liver + Catalase
+            </div>
+        </div>
+
+        <!-- Mitochondria -->
+        <div class="card mito">
+            <div class="card-title">🟧 <span class="badge-title">Mitochondria</span> الميتوكوندريا</div>
+            <ul class="feature-list">
+                <li>مستودع ومصنع الطاقة الخلوي الشامل (Powerhouse) لإنتاج المركب الناتجي ATP</li>
+                <li>مقر التنفس الخلوي (Cellular Respiration)</li>
+                <li>تتكون من غشاء خارجي وغشاء داخلي منثني يشكل الأعراف (Cristae)</li>
+                <li>تحتوي المصفوفة (Matrix) في العمق على DNA, RNA, وريبوسومات خاصة بها</li>
+            </ul>
+            <div class="equation">Glucose + Oxygen ➔ ATP + CO₂ + H₂O</div>
+            <div class="mnemonic-box">
+                🎯 مفتاح الحفظ: More Work ➔ More ATP ➔ More Mitochondria
+            </div>
+        </div>
+
+        <!-- Secretory Vesicles -->
+        <div class="card secretory">
+            <div class="card-title">🟫 <span class="badge-title">Secretory Vesicles</span> الحويصلات الإفرازية</div>
+            <div style="font-size: 0.85rem; color:#7f8c8d; margin-bottom: 10px;">المسار: Rough ER ➔ Golgi ➔ Secretory Vesicle ➔ Exocytosis</div>
+            <ul class="feature-list">
+                <li>تخزين وضخ الإفرازات خارج الخلية بواسطة الإخراج الخلوي (Exocytosis)</li>
+                <li>مثال حيوي: إفراز البنكرياس للإنزيمات الأولية غير النشطة (Proenzymes) وتنشيطها بالأمعاء</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="section-heading">⭐ المقارنة المحورية بين العضيات</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>العضية (Organelle)</th>
+                    <th>الوظيفة الأساسية (Main Function)</th>
+                    <th>الإنزيمات المميزة (Enzymes)</th>
+                    <th>الحمض النووي (DNA)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Rough ER</strong></td>
+                    <td>Protein synthesis</td>
+                    <td>—</td>
+                    <td>❌ لا تحتوي</td>
+                </tr>
+                <tr>
+                    <td><strong>Smooth ER</strong></td>
+                    <td>Lipids + Detox + Calcium storage</td>
+                    <td>—</td>
+                    <td>❌ لا تحتوي</td>
+                </tr>
+                <tr>
+                    <td><strong>Golgi</strong></td>
+                    <td>Modify & Package & Sort</td>
+                    <td>—</td>
+                    <td>❌ لا تحتوي</td>
+                </tr>
+                <tr>
+                    <td><strong>Lysosome</strong></td>
+                    <td>Cellular Digestion</td>
+                    <td>Hydrolytic enzymes</td>
+                    <td>❌ لا تحتوي</td>
+                </tr>
+                <tr>
+                    <td><strong>Peroxisome</strong></td>
+                    <td>Detox + β-Oxidation</td>
+                    <td>Oxidases + Catalase</td>
+                    <td>❌ لا تحتوي</td>
+                </tr>
+                <tr>
+                    <td><strong>Mitochondria</strong></td>
+                    <td>ATP production (Powerhouse)</td>
+                    <td>Respiratory enzymes</td>
+                    <td>✅ تحتوي على DNA خاص</td>
+                </tr>
+                <tr>
+                    <td><strong>Secretory Vesicle</strong></td>
+                    <td>Storage & Secretion (Exocytosis)</td>
+                    <td>—</td>
+                    <td>❌ لا تحتوي</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="section-heading">🔥 مركز الاختبار الذكي والسريع (أسئلة الامتحانات)</h2>
+    <p style="margin-bottom: 20px; color:#7f8c8d;">اضغط على أي بطاقة أدناه لإظهار الإجابة الصحيحة فوراً واختبار معلوماتك الحفظية:</p>
+    
+    <div class="quiz-container">
+        <!-- Q1 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Powerhouse of the cell?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Mitochondria 🟧</div>
+        </div>
+        <!-- Q2 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Protein synthesis site?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Rough ER 🟦</div>
+        </div>
+        <!-- Q3 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Lipid synthesis & Calcium storage?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Smooth ER 🟩</div>
+        </div>
+        <!-- Q4 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Modify & Package?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Golgi Apparatus 🟨</div>
+        </div>
+        <!-- Q5 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Cellular Digestion system?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Lysosome 🟥</div>
+        </div>
+        <!-- Q6 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Cellular Detoxification organelle?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Peroxisome / Smooth ER 🟪</div>
+        </div>
+        <!-- Q7 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Where is ATP generated?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Mitochondria 🟧</div>
+        </div>
+        <!-- Q8 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Where does β-Oxidation occur?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Peroxisome 🟪</div>
+        </div>
+        <!-- Q9 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Where are Hydrolytic enzymes found?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Lysosome 🟥</div>
+        </div>
+        <!-- Q10 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Where is Catalase enzyme located?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Peroxisome 🟪</div>
+        </div>
+        <!-- Q11 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Where are Cristae located?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Mitochondria Inner Membrane 🟧</div>
+        </div>
+        <!-- Q12 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">What does Matrix contain?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">DNA + RNA + Ribosomes + Enzymes</div>
+        </div>
+        <!-- Q13 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Organelle involved in Exocytosis?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Secretory Vesicles 🟫</div>
+        </div>
+        <!-- Q14 -->
+        <div class="quiz-card" onclick="toggleQuiz(this)">
+            <div class="quiz-question">Where are Proenzymes produced?</div>
+            <div class="click-hint">اضغط لرؤية الإجابة ➔</div>
+            <div class="quiz-answer">Pancreas الخلايا الإفرازية بـ</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleQuiz(card) {
+        card.classList.toggle('revealed');
+        const hint = card.querySelector('.click-hint');
+        if(card.classList.contains('revealed')) {
+            hint.style.visibility = 'hidden';
+        } else {
+            hint.style.visibility = 'visible';
+        }
+    }
+</script>
+
+</body>
+</html>
